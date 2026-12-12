@@ -1,357 +1,378 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="./custom.css" />
-    <link rel="icon" href="./images/portfolio-icon.png">
-    <title>Portfolio - Vignesh</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#06070f" />
+    <meta
+      name="description"
+      content="Immersive 3D scroll portfolio of a Senior Angular & .NET Full-Stack Developer with 5+ years of experience building enterprise web systems."
+    />
+    <title>Vignesh R — Senior Angular &amp; .NET Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'><defs><linearGradient id='g' x1='6' y1='8' x2='34' y2='32' gradientUnits='userSpaceOnUse'><stop stop-color='%23ff2e63'/><stop offset='.55' stop-color='%237b61ff'/><stop offset='1' stop-color='%2300e5ff'/></linearGradient></defs><rect x='1' y='1' width='38' height='38' rx='11' fill='%230c0f22'/><path d='M7.5 12l6.25 16L20 12M23.5 28V12h4.6a4.6 4.6 0 0 1 0 9.2h-4.6M28 21.2l4.5 6.8' stroke='url(%23g)' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
+    />
+    <script>
+      // Apply theme before first paint (saved choice → OS preference → dark)
+      (function () {
+        var t = 'dark';
+        try {
+          t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        } catch (e) {}
+        document.documentElement.dataset.theme = t;
+      })();
+    </script><path d='M32 10L12 22v20l20 12 20-12V22L32 10z' fill='none' stroke='%23ff2e63' stroke-width='4'/><path d='M32 18l-10 24h5l2-5h6l2 5h5L32 18zm-1.5 14L32 27.5l1.5 4.5h-3z' fill='%237b61ff'/></svg>"
+    />
   </head>
   <body>
+    <!-- Fixed 3D WebGL Canvas -->
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+    <!-- Atmospheric Vignette & Subtle Grid Tint -->
+    <div class="ambient-overlay" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Loader Screen -->
+    <div class="loader-screen" id="loader-screen" aria-live="polite">
+      <div class="loader-core">
+        <div class="loader-ring ring-a"></div>
+        <div class="loader-ring ring-b"></div>
+        <span class="loader-initials">VR</span>
+      </div>
+      <p class="loader-text">INITIALIZING 3D ARCHITECTURE<span class="blink">_</span></p>
+    </div>
+
+    <!-- Sticky Glass Header -->
+    <header class="site-header" id="site-header">
+      <a href="#hero" class="brand" data-nav="hero" aria-label="Back to top">
+        <span class="brand-mark">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="6" y1="8" x2="34" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ff2e63" />
+                <stop offset="0.55" stop-color="#7b61ff" />
+                <stop offset="1" stop-color="#00e5ff" />
+              </linearGradient>
+            </defs>
+            <rect class="brand-tile" x="1" y="1" width="38" height="38" rx="11" />
+            <rect x="1.5" y="1.5" width="37" height="37" rx="10.5" stroke="url(#brandGrad)" stroke-opacity="0.45" />
+            <!-- V as a code chevron, R built from the same stroke -->
+            <path
+              d="M7.5 12l6.25 16L20 12M23.5 28V12h4.6a4.6 4.6 0 0 1 0 9.2h-4.6M28 21.2l4.5 6.8"
+              stroke="url(#brandGrad)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>VIGNESH R</strong>
+          <small>ANGULAR × .NET</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#experience" data-nav="experience">Experience</a>
+        <a href="#skills" data-nav="skills">Tech Stack</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="availability-chip" title="Open for senior roles & consulting">
+          <span class="pulse-dot"></span>
+          <span>5+ YRS · AVAILABLE</span>
+        </span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z" />
+          </svg>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <nav aria-label="Mobile navigation">
+        <a href="#hero" data-nav="hero"><span class="idx">01</span>Overview</a>
+        <a href="#experience" data-nav="experience"><span class="idx">02</span>Experience</a>
+        <a href="#skills" data-nav="skills"><span class="idx">03</span>Tech Stack</a>
+        <a href="#projects" data-nav="projects"><span class="idx">04</span>Projects</a>
+        <a href="#contact" data-nav="contact"><span class="idx">05</span>Contact</a>
+      </nav>
+      <div class="drawer-footer">
+        <span class="mono-label">ANGULAR 18+ · .NET 8 · AZURE</span>
+        <a href="#contact" class="btn btn-primary btn-sm" data-nav="contact">Start a Conversation</a>
+      </div>
+    </div>
+
+    <!-- Right-side Chapter Rail (Desktop) -->
+    <aside class="chapter-rail" aria-label="Section progress">
+      <div class="rail-telemetry">
+        <span id="hud-chapter">01 / CORE</span>
+        <span id="hud-percent">00%</span>
+      </div>
+      <div class="rail-dots" id="rail-dots">
+        <button type="button" class="rail-dot active" data-target="hero" aria-label="Go to Overview">
+          <span class="dot"></span>
+          <span class="label">Core</span>
+        </button>
+        <button type="button" class="rail-dot" data-target="experience" aria-label="Go to Experience">
+          <span class="dot"></span>
+          <span class="label">Journey</span>
+        </button>
+        <button type="button" class="rail-dot" data-target="skills" aria-label="Go to Tech Stack">
+          <span class="dot"></span>
+          <span class="label">Stack</span>
+        </button>
+        <button type="button" class="rail-dot" data-target="projects" aria-label="Go to Projects">
+          <span class="dot"></span>
+          <span class="label">Systems</span>
+        </button>
+        <button type="button" class="rail-dot" data-target="contact" aria-label="Go to Contact">
+          <span class="dot"></span>
+          <span class="label">Connect</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Scroll Content -->
+    <main class="scroll-content" id="scroll-content">
+      <!-- 01 / HERO -->
+      <section id="hero" class="story-section hero-section" data-section="hero" data-code="01 / SUMMARY">
+        <div class="hero-inner reveal-group">
+          <div class="eyebrow">
+            <span class="badge badge-angular">Angular 15–19</span>
+            <span class="eyebrow-sep">×</span>
+            <span class="badge badge-dotnet">.NET 8 / C# 12</span>
+            <span class="eyebrow-meta">5+ Years Experience · Remote / Hybrid</span>
+          </div>
+
+          <h1 class="hero-title">
+            Vignesh R<br />
+            <span class="text-gradient">Senior Full-Stack</span><br />
+            Developer
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            Full-Stack Software Engineer with 5+ years delivering scalable enterprise web applications with Angular, TypeScript, ASP.NET Core Web APIs, SQL Server, and Microsoft Azure.
+          </p>
+
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" id="download-resume-btn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+              </svg>
+              <span>Download Resume (PDF)</span>
+            </button>
+            <a href="#contact" class="btn btn-glass" data-nav="contact">
+              <span>Contact Me</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-footer">
+          <div class="scroll-hint" aria-hidden="true">
+            <span class="mouse"><span class="wheel"></span></span>
+            <span>Scroll to view full resume</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / EXPERIENCE -->
+      <section id="experience" class="story-section experience-section" data-section="experience" data-code="02 / EXPERIENCE">
+        <div class="section-shell">
+          <div class="section-header stage reveal" data-index="02">
+            <span class="section-kicker">02 · WORK EXPERIENCE &amp; CREDENTIALS</span>
+            <h2>5+ Years of <span class="text-gradient-alt">Proven Impact</span></h2>
+            <p class="section-desc">
+              Reverse-chronological career history delivering production SaaS platforms across cloud observability, FinTech billing, healthcare, and B2B commerce.
+            </p>
+          </div>
+
+          <div class="stats-grid reveal" id="stats-grid"></div>
+
+          <div class="timeline-stack" id="timeline-stack"></div>
+
+          <div class="resume-subblock reveal">
+            <h3 class="subblock-title">Education &amp; Certifications</h3>
+            <div class="edu-grid" id="education-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / TECH STACK -->
+      <section id="skills" class="story-section skills-section" data-section="skills" data-code="03 / STACK">
+        <div class="section-shell">
+          <div class="section-header center stage reveal" data-index="03">
+            <span class="section-kicker">03 · DUAL-AXIS CONSTELLATION</span>
+            <h2>Frontend Precision.<br /><span class="text-gradient">Backend Power.</span></h2>
+            <p class="section-desc">
+              Explore the core Angular, .NET, and Cloud technologies orbiting this system. Filter to isolate any layer inside the 3D scene.
+            </p>
+            <div class="filter-bar" role="tablist" aria-label="Filter skills by domain">
+              <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">
+                All Layers
+              </button>
+              <button type="button" class="filter-pill" data-filter="frontend" role="tab" aria-selected="false">
+                <span class="pill-dot angular"></span>Angular Frontend
+              </button>
+              <button type="button" class="filter-pill" data-filter="backend" role="tab" aria-selected="false">
+                <span class="pill-dot dotnet"></span>.NET Backend
+              </button>
+              <button type="button" class="filter-pill" data-filter="cloud" role="tab" aria-selected="false">
+                <span class="pill-dot cyan"></span>Cloud &amp; Data
+              </button>
+            </div>
+          </div>
 
 
-    <!-- Header Section-->
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
 
-    <header id="header">
-        <div class="header container">
-            <div class="nav-bar">
-                <div class="brand">
-                    <a href="#hero"><h1><span>V</span>IGN<span>E</span>SH</h1></a>
+      <!-- 04 / PROJECTS -->
+      <section id="projects" class="story-section projects-section" data-section="projects" data-code="04 / SYSTEMS">
+        <div class="section-shell">
+          <div class="section-header stage reveal" data-index="04">
+            <span class="section-kicker">04 · PRODUCTION SHOWCASE</span>
+            <h2>Selected <span class="text-gradient">Case Studies</span></h2>
+            <p class="section-desc">
+              Click any platform to inspect the end-to-end Angular &amp; .NET architecture, scaling strategy, and measurable business outcomes.
+            </p>
+            <span class="swipe-hint mono-label" aria-hidden="true">Swipe to explore →</span>
+          </div>
+
+          <div class="projects-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 05 / CONTACT -->
+      <section id="contact" class="story-section contact-section" data-section="contact" data-code="05 / CONNECT">
+        <div class="section-shell contact-shell">
+          <div class="contact-intro reveal">
+            <div class="section-header stage" data-index="05">
+              <span class="section-kicker">05 · ESTABLISH CONNECTION</span>
+              <h2>Let’s Build Something<br /><span class="text-gradient-alt">Extraordinary</span></h2>
+              <p class="section-desc">
+                Available for Senior / Lead Angular &amp; .NET engineering roles, architecture audits, and high-impact freelance engagements.
+              </p>
+            </div>
+
+            <div class="contact-direct">
+              <button type="button" class="copy-email-card glass-card" id="copy-email-btn">
+                <div>
+                  <span class="mono-label">DIRECT EMAIL</span>
+                  <strong id="display-email">vignesh.r@example.com</strong>
                 </div>
-                <div class="nav-list">
-                    <div class="hamburger">
-                        <div class="bar"> </div>
-                      </div>
-                            <ul>
-                                <li>
-                                    <a href="#hero" data-after="Home" class="nav-link">Home</a>
-                                </li>
-                                <li>
-                                    <a href="#services" data-after="Services" class="nav-link">Services</a>
-                                </li>
-                                <li>
-                                    <a href="#projects" data-after="Projects" class="nav-link">Projects</a>
-                                </li>
-                                <li>
-                                    <a href="#about" data-after="About" class="nav-link">About</a>
-                                </li>
-                                <li>
-                                    <a href="#contact" data-after="Contact" class="nav-link">Contact</a>
-                                </li>
-                            </ul>
-                 </div>
-            </div>
-        </div>
-    </header>
+                <span class="copy-badge" id="copy-badge">Copy</span>
+              </button>
 
-    <!-- Hero Section -->
-    <header id="hero">
-      <div class="hero container">
-        <div>
-          <h1>Hello,<span></span></h1>
-          <h1>My Name is <span></span></h1>
-          <h1>Vignesh <span></span></h1>
-          <a href="#about" type="button" class="cta">Portfolio</a>
+              <div class="social-links">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-chip glass-card">
+                  <span>GitHub</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17L17 7M8 7h9v9" />
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/vignesh-r-2a09802b4/" target="_blank" rel="noopener noreferrer" class="social-chip glass-card">
+                  <span>LinkedIn</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17L17 7M8 7h9v9" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form glass-card reveal" id="contact-form" novalidate>
+            <div class="form-row">
+              <label>
+                <span>Your Name</span>
+                <input type="text" name="name" placeholder="Jordan Taylor" required autocomplete="name" />
+              </label>
+              <label>
+                <span>Email Address</span>
+                <input type="email" name="email" placeholder="jordan@company.com" required autocomplete="email" />
+              </label>
+            </div>
+            <label>
+              <span>Inquiry Type</span>
+              <select name="topic">
+                <option value="Full-Time Senior Role">Full-Time Senior / Lead Role</option>
+                <option value="Contract / Freelance">Contract / Freelance Project</option>
+                <option value="Architecture Consulting">Angular / .NET Architecture Audit</option>
+                <option value="General Hello">Just Saying Hello</option>
+              </select>
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea
+                name="message"
+                rows="4"
+                placeholder="Tell me about your team, timeline, or system challenge..."
+                required
+              ></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary btn-full">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
+
+        <footer class="site-footer">
+          <div class="footer-left">
+            <span class="mono-label">© 2026 VIGNESH R · BUILT WITH THREE.JS &amp; WEBGL</span>
+          </div>
+          <div class="footer-right">
+            <a href="#hero" data-nav="hero" class="mono-label back-top">↑ BACK TO CORE</a>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Project Case Study Modal -->
+    <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel glass-card">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="modal-body" id="modal-body"></div>
       </div>
-    </header>
+    </div>
 
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <!-- Service Section -->
-    <section id="services">
-      <div class="services container">
-        <div class="service-top">
-          <h1 class="section-title">Ski<span>l</span>ls</h1>
-          <p>
-            Innovative Front End Developer with 2 years experience building and maintaining responsive websites in the recruiting industry.
-          </p>
-        </div>
-        <div class="service-bottom">
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="./icons/icons8-html-5.svg"
-                alt="services/logo"
-                title="services"
-              />
-            </div>
-            <h2>HTML</h2>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit,
-              ducimus architecto beatae ex labore non incidunt qui, aliquam enim
-              quasi iste quam autem eos laudantium fuga dolores illum itaque
-              veritatis!
-            </p>
-          </div>
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="./icons/icons8-css3.svg"
-                alt="services/logo"
-                title="services"
-              />
-            </div>
-            <h2>CSS / SCSS</h2>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit,
-              ducimus architecto beatae ex labore non incidunt qui, aliquam enim
-              quasi iste quam autem eos laudantium fuga dolores illum itaque
-              veritatis!
-            </p>
-          </div>
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="./icons/icons8-javascript.svg"
-                alt="services/logo"
-                title="services"
-              />
-            </div>
-            <h2>Javascript / Jquery</h2>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit,
-              ducimus architecto beatae ex labore non incidunt qui, aliquam enim
-              quasi iste quam autem eos laudantium fuga dolores illum itaque
-              veritatis!
-            </p>
-          </div>
-          <div class="service-item">
-            <div class="icon">
-              <img
-                src="./icons/icons8-react.svg"
-                alt="services/logo"
-                title="services"
-              />
-            </div>
-            <h2>React</h2>
-            <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Odit,
-              ducimus architecto beatae ex labore non incidunt qui, aliquam enim
-              quasi iste quam autem eos laudantium fuga dolores illum itaque
-              veritatis!
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Project Section -->
-    <section id="projects">
-      <div class="projects container">
-        <div class="project-header">
-          <h1 class="section-title">Recent <span>Projetcs</span></h1>
-        </div>
-        <div class="all-projects">
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 1</h1>
-              <h2>Coding is Love</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi
-                et ad, accusantium aliquid aperiam magnam praesentium excepturi
-                eum laboriosam illum eveniet, fugit amet similique quos,
-                temporibus consequatur impedit. Aut, odit?
-              </p>
-            </div>
-            <div class="project-image">
-              <img src="./images/img-1.png" alt="bg-img" />
-            </div>
-          </div>
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 2</h1>
-              <h2>Coding is Love</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi
-                et ad, accusantium aliquid aperiam magnam praesentium excepturi
-                eum laboriosam illum eveniet, fugit amet similique quos,
-                temporibus consequatur impedit. Aut, odit?
-              </p>
-            </div>
-            <div class="project-image">
-              <img src="./images/img-1.png" alt="bg-img" />
-            </div>
-          </div>
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 3</h1>
-              <h2>Coding is Love</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi
-                et ad, accusantium aliquid aperiam magnam praesentium excepturi
-                eum laboriosam illum eveniet, fugit amet similique quos,
-                temporibus consequatur impedit. Aut, odit?
-              </p>
-            </div>
-            <div class="project-image">
-              <img src="./images/img-1.png" alt="bg-img" />
-            </div>
-          </div>
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 4</h1>
-              <h2>Coding is Love</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi
-                et ad, accusantium aliquid aperiam magnam praesentium excepturi
-                eum laboriosam illum eveniet, fugit amet similique quos,
-                temporibus consequatur impedit. Aut, odit?
-              </p>
-            </div>
-            <div class="project-image">
-              <img src="./images/img-1.png" alt="bg-img" />
-            </div>
-          </div>
-          <div class="project-item">
-            <div class="project-info">
-              <h1>Project 5</h1>
-              <h2>Coding is Love</h2>
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi
-                et ad, accusantium aliquid aperiam magnam praesentium excepturi
-                eum laboriosam illum eveniet, fugit amet similique quos,
-                temporibus consequatur impedit. Aut, odit?
-              </p>
-            </div>
-            <div class="project-image">
-              <img src="./images/img-1.png" alt="bg-img" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- About Section -->
-    <section id="about">
-      <div class="about container">
-        <div class="col-left">
-          <div class="about-img">
-            <img src="./images/resume-img.jpg" alt="image" />
-          </div>
-        </div>
-        <div class="col-right">
-          <h1 class="section-title">About <span>Me</span></h1>
-          <h2>Front End Developer</h2>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloremque
-            et iure eius rerum reprehenderit incidunt ipsum vero suscipit ex
-            itaque rem, illo ea quos placeat quaerat esse, aliquam inventore
-            voluptatem? Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            Doloremque et iure eius rerum reprehenderit incidunt ipsum vero
-            suscipit ex itaque rem, illo ea quos placeat quaerat esse, aliquam
-            inventore voluptatem?
-          </p>
-          <a href="#" type="button" class="cta resume" >Download Resume</a>
-        </div>
-        s
-      </div>
-    </section>
-
-
-    <!-- Contact Section -->
-    <section id="contact">
-      <div class="contact container">
-        <div class="contact-info">
-          <h1 class="section-title">Contact <span>Info</span></h1>
-        </div>
-        <div class="contact-items">
-          <div class="contact-item">
-            <div class="icon">
-              <img
-                src="./icons/icons8-phone-100.png"
-                alt="phone logo"
-                title="conact"
-              />
-            </div>
-            <div class="contact-info">
-              <h1>Phone</h1>
-              <h2>+91 9902901732</h2>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon">
-              <img
-                src="./icons/icons8-mail-100.png"
-                alt="phone logo"
-                title="conact"
-              />
-            </div>
-            <div class="contact-info">
-              <h1>Email</h1>
-              <h2>karthikvignesh3@gmail.com</h2>
-            </div>
-          </div>
-          <div class="contact-item">
-            <div class="icon">
-              <img
-                src="./icons/icons8-map-marker-100.png"
-                alt="phone logo"
-                title="conact"
-              />
-            </div>
-            <div class="contact-info">
-              <h1>Address</h1>
-              <h2>Bangalore -  India</h2>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- Footer Section -->
-    <section id="footer">
-      <div class="footer container">
-        <div class="brand">
-          <h1><span>V</span>IGN<span>E</span>SH</h1>
-         </div>
-          <h2>Your Complete Web Solution</h2>
-          <div class="social-icon">
-            <div class="social-item">
-              <a href="#">
-                <img
-                  src="./icons/icons8-github.svg"
-                  alt="phone logo"
-                  title="github-icon"
-                />
-              </a>
-            </div>
-            <div class="social-item">
-              <a href="#">
-                <img
-                  src="./icons/icons8-instagram.svg"
-                  alt="phone logo"
-                  title="instagram-icon"
-                />
-              </a>
-            </div>
-            <div class="social-item">
-              <a href="#">
-                <img
-                  src="./icons/icons8-twitter-circled.svg"
-                  alt="phone logo"
-                  title="twitter-icon"
-                />
-              </a>
-            </div>
-            <div class="social-item">
-              <a href="#">
-                <img
-                  src="./icons/icons8-linkedin.svg"
-                  alt="phone logo"
-                  title="linkedIn-icon"
-                />
-              </a>
-            </div>
-          </div>
-          <p>Copyright © 2022 Vignesh. All rights reserved</p>
-      </div>
-    </footer>
-
-
-    <script src="./app.js"></script>
+    <script type="module" src="/src/main.js"></script>
   </body>
 </html>
